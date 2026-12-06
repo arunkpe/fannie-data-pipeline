@@ -49,4 +49,3 @@ The parser expects one pipe-delimited CSV per ZIP and **114 fields**, as inspect
 
 No raw data, loan IDs, Parquet files, credentials or signed URLs are committed. Obtain the data under the provider's applicable terms: https://capitalmarkets.fanniemae.com/credit-risk-transfer/single-family-credit-risk-transfer/fannie-mae-single-family-loan-performance-data
 
-Code was recovered from the existing Cetus ingestion scripts on December 5, 2026. Release changes add explicit configuration, import safety and secret-safe error logging; the underlying endpoint/download flow and panel mapping come from those scripts. No new live download is claimed in the offline tests. No open-source license is selected automatically.
