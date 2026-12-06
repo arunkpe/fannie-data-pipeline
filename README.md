@@ -1,14 +1,12 @@
 # Fannie Mae data pipeline
 
-Reusable acquisition and panel-processing code for authorized Fannie Mae Single-Family Loan Performance records. Maintained separately from the AI 388 mortgage-modeling study.
+Reusable acquisition and panel-processing code for authorized Fannie Mae Single-Family Loan Performance records.
 
 ## Scope
 
 - `src/fannie_download.py`: authenticated quarter requests, fresh signed download URLs, streaming writes, ZIP CRC checks and atomic publication.
 - `src/fannie_sequences.py`: streaming conversion of repeated monthly performance records into one loan-level Parquet row with monthly arrays and QA counts.
 - `tests/`: offline synthetic tests; no credentials, API calls or licensed records required.
-
-This repository does **not** fit prediction models or choose a fixed outcome horizon. The month-30 eligibility rules and model experiments live in `ai388-coursework/final-project`.
 
 The sequence schema is loan ID, first/last reporting month, observation and gap counts, and arrays of reporting months, reported ages and delinquency statuses. Field name `states` means delinquency status, not geographic state.
 
@@ -46,9 +44,6 @@ The parser expects one pipe-delimited CSV per ZIP and **114 fields**, as inspect
 
 **Across the wider archive, audit schema versions before a bulk conversion.** Older/newer provider formats must get an explicit mapping rather than silently reusing column offsets. Multiple downloaded files for one quarter receive suffixes; merging such files is not implemented by the sequence reader.
 
-## Connection to the research repository
-
-The coursework's final fixed-month-30 builder can read authorized raw quarter ZIPs directly. It does not require a round trip through this sequence format. Earlier exploratory 2017Q1 work used these sequences plus separate metadata/label tables. Keeping extraction and experiments separate permits new horizons and economic-period studies without changing acquisition code.
 
 ## Data and source rights
 
