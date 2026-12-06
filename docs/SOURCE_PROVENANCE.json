@@ -1,11 +1,9 @@
 {
   "fannie_download.py": {
-    "source": "Existing Cetus /data/fannie script, retrieved 2026-12-05",
     "original_sha256": "5fef65e7560e9556139cfdf5a05087c80378eb43952d48c71feaf9478408bcbe",
     "release_sha256": "85f2470447728d1a763bd7e1e25561927c984d36e22b05716260dffee73c342b"
   },
   "fannie_sequences.py": {
-    "source": "Existing Cetus /data/fannie script, retrieved 2026-12-05",
     "original_sha256": "d35ceaf90f7135235ffcaccfe008a592f0fe0d92fcb2a2755d9e0c4aaf43f471",
     "release_sha256": "92466ab47621fc05438a92222e5030c16506c40ed9de6a4f1099f02308a84c95"
   }
